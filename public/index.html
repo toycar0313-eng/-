@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>현장 사진 AI 분류·검색</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header>
+  <h1>📷 현장 사진 AI 분류·검색</h1>
+  <nav>
+    <button class="tab-btn active" data-tab="upload">업로드</button>
+    <button class="tab-btn" data-tab="gallery">갤러리</button>
+    <button class="tab-btn" data-tab="search">AI 검색</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-upload" class="tab active">
+    <h2>사진 업로드</h2>
+    <p class="hint">일일 또는 반일 단위로 사진을 넣으면 공종 카테고리별로 자동 정리됩니다.</p>
+    <form id="upload-form">
+      <div class="form-row">
+        <label>촬영 날짜
+          <input type="date" name="date" required>
+        </label>
+        <label>반일 구분
+          <select name="shift">
+            <option value="AM">오전</option>
+            <option value="PM">오후</option>
+            <option value="FULL" selected>종일</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>현장명/구역 (선택)
+          <input type="text" name="site" placeholder="예: A동 지하1층">
+        </label>
+        <label>업로더 (선택)
+          <input type="text" name="uploader" placeholder="담당자 이름">
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="grow">메모 (선택, 검색 정확도 향상)
+          <input type="text" name="memo" placeholder="예: 안전시설 설치 완료 확인용">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>분류 방식
+          <select name="mode" id="mode-select">
+            <option value="ai">🤖 AI 자동분류</option>
+            <option value="manual">직접 선택</option>
+          </select>
+        </label>
+        <label id="manual-category-wrap" style="display:none">
+          공종 카테고리
+          <select name="category" id="category-select"></select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="grow">사진 선택 (여러 장 가능)
+          <input type="file" name="photos" id="photos-input" accept="image/*" multiple required>
+        </label>
+      </div>
+      <button type="submit">분류하기</button>
+    </form>
+    <div id="stage-results"></div>
+  </section>
+
+  <section id="tab-gallery" class="tab">
+    <h2>카테고리별 갤러리</h2>
+    <div class="filters">
+      <select id="filter-category"><option value="">전체 공종</option></select>
+      <input type="date" id="filter-date-from" title="시작일">
+      <input type="date" id="filter-date-to" title="종료일">
+      <input type="text" id="filter-uploader" placeholder="업로더">
+      <button id="filter-apply">조회</button>
+      <button id="report-download" type="button">📄 리포트(PDF) 다운로드</button>
+    </div>
+    <div id="gallery-grid" class="grid"></div>
+  </section>
+
+  <section id="tab-search" class="tab">
+    <h2>AI 검색</h2>
+    <p class="hint">예: "지난주 터파기 공사 사진 보여줘", "8월 가설공사 사진 중 안전시설 관련 사진 찾아줘"</p>
+    <form id="search-form">
+      <input type="text" id="search-query" placeholder="찾고 싶은 사진을 자연어로 물어보세요" required>
+      <button type="submit">검색</button>
+    </form>
+    <div id="search-answer" class="answer"></div>
+    <div id="search-results" class="grid"></div>
+  </section>
+</main>
+
+<div id="lightbox" class="lightbox hidden">
+  <img id="lightbox-img" src="" alt="">
+  <button id="lightbox-close">✕</button>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
